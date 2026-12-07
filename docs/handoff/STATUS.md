@@ -4,15 +4,15 @@ Every request for Bonus Track, in the wording of the change tracker (Figma
 "Documentations" › 01 · Change tracker, rows BT-01…BT-18). States: not
 started · in progress · on staging · live · dropped (why).
 
-**Count (2026-11-20):** 0 of 18 live, 0 on staging, 1 in progress (BT-13), 17 not started.
+**Count (2026-11-23):** 0 of 18 live, 1 on staging (BT-01), 4 in progress (BT-02, BT-03, BT-04, BT-05: part on staging, rest waiting on Designer steps D–I or the alt-text review), 1 in progress (BT-13), 12 not started.
 
 | ID | Area | Request | Baseline (tracker) | State | Batch | Date |
 | --- | --- | --- | --- | --- | --- | --- |
-| BT-01 | SEO | Organization + WebSite schema in the site head; page-level schema | No JSON-LD on any page. | not started | | |
-| BT-02 | SEO | One H1 per page (49 of 61 pages wrong) | /services and /liner-notes have none; blog posts 2–5. | not started | | |
-| BT-03 | SEO | Footer newsletter title: H5 → not a heading | First heading on every page. | not started | | |
-| BT-04 | SEO | og:image on 32 pages | | not started | | |
-| BT-05 | Accessibility | alt attributes on every page's images | | not started | | |
+| BT-01 | SEO | Organization + WebSite schema in the site head; page-level schema | No JSON-LD on any page. | on staging: Organization + WebSite (site head), BlogPosting, CreativeWork; JSON parses | 1 | 2026-11-23 |
+| BT-02 | SEO | One H1 per page (49 of 61 pages wrong) | /services and /liner-notes have none; blog posts 2–5. | in progress: portfolio H1→H2 ×4 on staging; footer H1, /contact, /cherry-picked, /services = MANUAL-TODO D, F, G, H; /liner-notes waits on a decision | 1 | 2026-11-23 |
+| BT-03 | SEO | Footer newsletter title: H5 → not a heading | First heading on every page. | in progress: MANUAL-TODO E (the API can't turn a heading into text) | 1 | 2026-11-23 |
+| BT-04 | SEO | og:image on 32 pages | | in progress: /cherry-picked (+ /trend-report, /thank-you) on staging; the 31 posts = MANUAL-TODO I | 1 | 2026-11-23 |
+| BT-05 | Accessibility | alt attributes on every page's images | | in progress: drafts in alt-text.csv for review; Meta Pixel noscript img alt on staging | 1 | 2026-11-23 |
 | BT-06 | Content | Copyright year (2022 → current, set automatically) | | not started | | |
 | BT-07 | Code | Fix the "Cherry Picked" menu link that points to # | | not started | | |
 | BT-08 | Accessibility | Menu button: a real `<button>` with aria-expanded; a close (×) icon | Today an SVG; keyboard users can't open the menu. | not started | | |

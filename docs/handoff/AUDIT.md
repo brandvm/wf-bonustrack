@@ -71,7 +71,7 @@ not in git). What differs between two untouched runs is the noise floor:
 
 | Page | Noise floor |
 | --- | --- |
-| `/` | 1.1% at 820 (rows 2856–3405); 0% elsewhere |
+| `/` | 1.1% at 820 (rows 2856–3405); 1.4% at 1440 (rows 2604–3497, seen 2026-11-23): the animated disco-ball image; 0% elsewhere |
 | `/services` | 0.1–0.3% at 820/667/390 (tab feed) |
 | `/post/*` | 0.2–3.5%, and the page height moves by 18–633 px (the related-posts list near the foot changes between loads) |
 | all other key pages | 0% |
@@ -358,3 +358,25 @@ The read-only audit earlier on 2026-11-20 said the only custom code was a
 Finsweet tag on `/services`. In fact the site head and footer carry the
 tracking and verification code above, and the Cherry Pickeds template has
 Finsweet CMS Tabs and a Shopify embed.
+
+## Batch 1 on staging (2026-11-23)
+
+Applied through `webflow-bonustrack`, published to wf-bonus-track.webflow.io
+only (the custom domains are still at 2026-10-09):
+
+- Site head: the code as before, plus `alt=""` on the Meta Pixel noscript
+  image and an Organization + WebSite JSON-LD block. Blog Posts Template:
+  BlogPosting JSON-LD; Portfolios Template: CreativeWork JSON-LD. All parse
+  on staging. Webflow HTML-escapes bound CMS text inside custom code, so an
+  apostrophe appears as `&#39;` in the JSON string (5 posts); the JSON stays
+  valid.
+- OG image on Shop Home, Trend Report and Thank you (the logo, as on Home).
+- Portfolios Template: The Ask, The work, The result, The Cherry on Top
+  H1 → H2. The site's H2 tag style differs from its H1 (line-height 1.1 vs 1,
+  no margins), which moved the page by about 7px per heading (3–8% of
+  pixels). Fixed on the classes (base): Heading 7 line-height 1, margin-top
+  20px; the ask title line-height 1; Heading 8 line-height 1, margin-bottom
+  10px. After: 0.0% at all four widths.
+- Verified on staging: `wf:baseline compare` inside the noise floor on all
+  10 key pages; `wf:html` console shows only the Cloudflare CSP errors
+  (BT-11); `wf:seo` JSON-LD parses on all 10.

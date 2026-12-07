@@ -56,6 +56,12 @@ again at each gate, so the steps are found early and not at the end:
 
 | ID | Where (page › element or class) | Breakpoint | Set | Why the API can't | Done |
 | --- | --- | --- | --- | --- | --- |
-| A | Site settings › Backups | — | Make a backup named `2026-11-20 before wf-template` (rollback point, webflow-audit › 4) | Backups aren't in the API | ☐ |
+| A | Site settings › Backups | — | Done 2026-11-23 (confirmed by the person). Make a backup named `2026-11-20 before wf-template` (rollback point, webflow-audit › 4) | Backups aren't in the API | ☑ |
 | B | GitHub › brandvm/wf-bonustrack › Settings | — | Branch protection on `master`; Collaborators and teams › `developers` (Write). (Pages › Source: GitHub Actions was turned on 2026-11-20; staging bundles deploy.) | Repo admin settings, a person's call | ☐ |
 | C | Claude Code in `Bonus Track/` › `/mcp` | — | Approve `webflow-bonustrack`, sign in, tick **only** Bonus Track (not the workspace box) | OAuth sign-in is a person's | ☐ |
+| D | Portfolios Template and Blog Posts Template › footer "BONUS / TRACK" (class Heading 12) | — | Replace the H1 with a Text Block, class Heading 12, same text and line break (as on Liner Notes) | The API can't turn a Heading into a non-heading | ☐ |
+| E | Newsletter title "Join the P&C Mailing list and Subscribe to Cherry Picked": Global \| Navigation (The Drop Form Header 3); Home, Portfolios, Blog Posts, Liner Notes, Contact, Services (The Drop Form Header); Shop Home and Cherry Pickeds Template (H3, Heading 18) | — | Replace each heading with a Text Block, same classes; add a space before the line break ("and Subscribe") | Same | ☐ |
+| F | Contact › mobile form container › "Reach out" (H1, Heading Medium + red) | — | Replace with a Text Block, same classes (the desktop copy stays H1) | Same | ☐ |
+| G | Shop Home › Secondary Hero Content Wrapper › "Serving The" + "Cherry on Top" (two H1, Text Light 2) | — | One H1 holding both lines (line break between them, "Cherry" span kept) | Restructure: the API can't merge or wrap headings | ☐ |
+| H | Services › service hero › Div Block 19 › "Our Services" / "And" / "Capabilities" (Services Heading divs) | — | Wrap them in one H1 (or replace with an H1 holding the three lines, line breaks, same class) | Same | ☐ |
+| I | Blog Posts Template › Page settings › Open Graph image | — | Bind to the CMS field **Thumbnail Image** (today: Image 1, empty on most posts; BT-04) | `update_page_settings` only accepts an http(s) URL or null for `openGraph.imageUrl`; a `{{wf …}}` field token is rejected (400) | ☐ |
